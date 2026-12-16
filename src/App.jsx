@@ -273,6 +273,27 @@ function App() {
     window.location.href = `https://b2auth.com/?client_id=account-ui&redirect_uri=${encodeURIComponent(window.location.origin)}`;
   };
 
+  const handleSignOutCurrent = () => {
+    try {
+      const saved = JSON.parse(localStorage.getItem('bnx_accounts') || '[]');
+      const remaining = Array.isArray(saved)
+        ? saved.filter((acc) => acc.email !== user?.email && acc.userData?.email !== user?.email)
+        : [];
+      if (remaining.length > 0) {
+        const next = remaining[0];
+        localStorage.setItem('bnx_accounts', JSON.stringify(remaining));
+        localStorage.setItem('bnx_accessToken', next.token || '');
+        if (next.refreshToken) localStorage.setItem('bnx_refreshToken', next.refreshToken);
+        if (next.userData) localStorage.setItem('bnx_userData', JSON.stringify(next.userData));
+        window.location.reload();
+        return;
+      }
+    } catch (_) {}
+    localStorage.clear();
+    window.close();
+    window.location.href = 'https://b2auth.com/';
+  };
+
   const handleSignOutAll = () => {
     localStorage.clear();
     window.location.href = 'https://b2auth.com/';
@@ -394,6 +415,10 @@ function App() {
                     <button className="action-item-btn" onClick={handleAddAccount}>
                       <Plus size={18} />
                       <span>Add another account</span>
+                    </button>
+                    <button className="action-item-btn" onClick={handleSignOutCurrent}>
+                      <LogOut size={18} />
+                      <span>Sign out of this account</span>
                     </button>
                     <button className="action-item-btn" onClick={handleSignOutAll}>
                       <LogOut size={18} />

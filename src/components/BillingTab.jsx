@@ -37,6 +37,7 @@ function BillingTab({ user }) {
   }, [user]);
 
   // As per requirements: "if subscription_days_remaining is 0 or Free Plan, display no subscription"
+  const isBusiness = user?.accountType === 'BUSINESS';
   const hasSubscription = subData && subData.subscription_days_remaining > 0 && subData.plan_name !== 'Free Plan';
 
   return (
@@ -47,8 +48,12 @@ function BillingTab({ user }) {
       exit={{ opacity: 0, y: -10 }}
     >
       <div className="content-card mb-24">
-        <h2>Cliks Business Subscription</h2>
-        <p className="card-desc">Manage your active Cliks Business subscriptions and billing details.</p>
+        <h2>{isBusiness ? 'Cliks Business Subscription' : 'Cliks Subscription'}</h2>
+        <p className="card-desc">
+          {isBusiness
+            ? 'Manage your active Cliks Business subscriptions and billing details.'
+            : 'Manage your active Cliks subscriptions and billing details.'}
+        </p>
         
         {loading ? (
           <div style={{ padding: '40px', textAlign: 'center', color: 'var(--text-secondary)' }}>
@@ -61,8 +66,14 @@ function BillingTab({ user }) {
         ) : !hasSubscription ? (
           <div style={{ padding: '40px', textAlign: 'center', background: 'var(--bg-secondary)', borderRadius: '12px', marginTop: '24px' }}>
             <h3 style={{ marginBottom: '8px', color: 'var(--text-main)' }}>No active subscription for this account</h3>
-            <p style={{ color: 'var(--text-secondary)' }}>You are currently on the {subData?.plan_name || 'Free Plan'}. Upgrade to access premium Cliks Business features.</p>
-            <button className="setup-btn" style={{ marginTop: '16px' }} onClick={() => window.open('https://cliks.business', '_blank')}>
+            <p style={{ color: 'var(--text-secondary)' }}>
+              You are currently on the {subData?.plan_name || 'Free Plan'}. Upgrade to access premium {isBusiness ? 'Cliks Business' : 'Cliks'} features.
+            </p>
+            <button
+              className="setup-btn"
+              style={{ marginTop: '16px' }}
+              onClick={() => window.open(isBusiness ? 'https://www.cliksbusiness.com/subscription' : 'https://cliks.beta-softnet.com', '_blank')}
+            >
               Explore Plans
             </button>
           </div>
