@@ -15,6 +15,7 @@ import ProfileTab from './components/ProfileTab';
 import BillingTab from './components/BillingTab';
 import StorageTab from './components/StorageTab';
 import SubIdManager from './components/SubIdManager';
+import BranchesTab from './components/BranchesTab';
 
 const API_BASE = import.meta.env.VITE_API_BASE;
 
@@ -697,6 +698,13 @@ function App() {
                   formatStorage={formatStorage}
                 />
               )}
+              <button
+              className={`nav-item ${activeTab === 'branches' ? 'active' : ''}`}
+              onClick={() => setActiveTab('branches')}
+            >
+              <span>Branches</span>
+            </button>
+            {activeTab === 'branches' && <BranchesTab user={user} />}
               {activeTab === 'subids' && (
                 <motion.div
                   key="subids"
