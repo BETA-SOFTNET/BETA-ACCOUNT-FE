@@ -13,7 +13,10 @@ const EMPTY_FORM = {
   is_main_branch: false,
 };
 
-export default function BranchesTab({ user, apiBaseUrl = '' }) {
+export default function BranchesTab({
+  user,
+  apiBaseUrl = import.meta.env.VITE_BRANCHES_API_BASE_URL
+}) {
   const [branches, setBranches] = useState([]);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
