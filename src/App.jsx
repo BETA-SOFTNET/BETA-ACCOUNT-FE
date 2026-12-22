@@ -467,6 +467,16 @@ function App() {
               <span>Team & Sub-IDs</span>
             </button>
             <button
+              className={`nav-item ${activeTab === 'branches' ? 'active' : ''}`}
+              onClick={() => {
+                window.history.pushState(null, '', '/branches');
+                setActiveTab('branches');
+              }}
+            >
+              <Building2 size={20} />
+              <span>Branches</span>
+            </button>
+            <button
               className="nav-item"
               onClick={() => {
                 const token = localStorage.getItem('bnx_accessToken') || '';
