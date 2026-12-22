@@ -21,7 +21,9 @@ const API_BASE = import.meta.env.VITE_API_BASE;
 
 function App() {
   const [user, setUser] = useState(null);
-  const [activeTab, setActiveTab] = useState('home');
+  const [activeTab, setActiveTab] = useState(
+    window.location.pathname === '/branches' ? 'branches' : 'home'
+  );
   const [loading, setLoading] = useState(false);
   const [initError, setInitError] = useState(null);
   const [message, setMessage] = useState({ type: '', text: '' });
@@ -700,7 +702,10 @@ function App() {
               )}
               <button
               className={`nav-item ${activeTab === 'branches' ? 'active' : ''}`}
-              onClick={() => setActiveTab('branches')}
+              onClick={() => {
+                window.history.pushState(null, '', '/branches');
+                setActiveTab('branches');
+              }}
             >
               <span>Branches</span>
             </button>
