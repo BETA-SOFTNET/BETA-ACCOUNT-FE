@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import {
-  User, ShieldCheck, CreditCard, LogOut, CheckCircle2, AlertCircle, RefreshCw,
+  User, ShieldCheck, CreditCard, LogOut, CheckCircle2, AlertCircle, RefreshCw, Building2,
   HelpCircle, Grid, Home, HardDrive, ChevronRight, Key, Smartphone, Trash2, Globe, Mail, Info, ChevronDown, Plus, Users
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
